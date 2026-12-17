@@ -1,0 +1,24 @@
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% wires: ancilla y=3, clock y=2,1.2 (two shown + dots), b y=0
+\foreach \y/\t in {3.2/{ancilla $|0\rangle$},2.2/{clock $|0\rangle^{\otimes n}$},0/{$|b\rangle$}}{\draw (0,\y)--(13.2,\y); \node[left,lbl] at (0,\y) {\t};}
+\draw[double,double distance=2.2pt] (0,2.2)--(13.2,2.2);
+\node[gate,minimum height=8mm] at (1,2.2) {$H^{\otimes n}$};
+\draw[thick] (2.6,2.2)--(2.6,0); \fill (2.6,2.2) circle (2.2pt);
+\node[wide,minimum height=8mm] at (2.6,0) {$e^{iA t 2^k}$};
+\node[wide,minimum height=8mm] at (4.4,2.2) {QFT$^\dagger$};
+\draw[thick] (6.4,3.2)--(6.4,2.2); \node[gate] at (6.4,2.2) {$\lambda$}; 
+\node[wide] at (6.4,3.2) {$R_y$: $C/\lambda_j$};
+\node[wide,minimum height=8mm] at (8.4,2.2) {QFT};
+\draw[thick] (10.2,2.2)--(10.2,0); \fill (10.2,2.2) circle (2.2pt);
+\node[wide,minimum height=8mm] at (10.2,0) {$e^{-iA t 2^k}$};
+\node[gate,minimum height=8mm] at (11.8,2.2) {$H^{\otimes n}$};
+\node[gate] at (12.8,3.2) {M};
+\node[right,lbl] at (13.2,3.2) {keep runs with 1};
+\node[right,lbl] at (13.2,2.2) {back to $|0\rangle^{\otimes n}$};
+\node[right,lbl] at (13.2,0) {$|x\rangle \propto A^{-1}|b\rangle$};
+\foreach \a/\b/\t in {0.3/5.2/{steps 1--2: phase estimation, $\lambda_j$ into the clock},5.6/7.2/{3: rotate},7.6/12.4/{steps 4--5: uncompute, post-select}}{
+ \draw[thin] (\a,-0.75)--(\a,-0.9)--(\b,-0.9)--(\b,-0.75); \node[lbl,below] at ({(\a+\b)/2},-0.9) {\t};}
+\end{tikzpicture}
+\end{document}

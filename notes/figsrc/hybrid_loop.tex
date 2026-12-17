@@ -1,0 +1,13 @@
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm and 9mm]
+\node[box] (r) {bond length\\$R$};
+\node[box,right=of r] (nn) {classical network\\$\theta=\mathrm{NN}_w(R)$};
+\node[box,right=of nn,fill=black!6] (c) {quantum circuit\\$|\psi(\theta)\rangle$};
+\node[box,right=of c,fill=black!6] (h) {measure\\$E=\langle\psi|H(R)|\psi\rangle$};
+\node[box,below=of h] (ps) {parameter shift\\$\partial E/\partial\theta$};
+\node[box,below=of nn] (bp) {back-propagation\\$\partial E/\partial w=\frac{\partial E}{\partial\theta}\frac{\partial\theta}{\partial w}$};
+\draw[arr] (r)--(nn); \draw[arr] (nn)--node[above,font=\small]{$\theta$}(c); \draw[arr] (c)--(h); \draw[arr] (h)--(ps); \draw[arr] (ps)--(bp); \draw[arr] (bp)--node[left,font=\small]{update $w$}(nn);
+\node[font=\small,above=2mm of c,xshift=12mm] {shaded = quantum computer};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+{
+ "hf_eq": "-1.1167",
+ "vqe_eq": "-1.1373",
+ "ex_eq": "-1.1373",
+ "corr_eq": "20.6",
+ "vqe_err": "1e-08",
+ "max_unseen": "0.035",
+ "n_within": 24,
+ "hf_far": "233",
+ "th_short": "0.10",
+ "th_long": "1.38",
+ "ham_diff": "2e-16"
+}

@@ -1,0 +1,18 @@
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0)--(11.6,0); \node[left,lbl] at (0,0) {$|0\rangle$};
+\node[gate] at (0.9,0) {$W_0(\boldsymbol\theta_0)$};
+\node[gate,fill=black!8] at (2.5,0) {$R_z(x)$};
+\node[gate] at (4.0,0) {$W_1(\boldsymbol\theta_1)$};
+\node[gate,fill=black!8] at (5.6,0) {$R_z(x)$};
+\node[gate] at (7.1,0) {$W_2(\boldsymbol\theta_2)$};
+\node[lbl,fill=white] at (8.3,0) {$\cdots$};
+\node[gate,fill=black!8] at (9.3,0) {$R_z(x)$};
+\node[gate] at (10.8,0) {$W_L(\boldsymbol\theta_L)$};
+\node[right,lbl] at (11.6,0) {$f(x)=\langle Z\rangle$};
+\draw[thin] (1.8,-0.65)--(1.8,-0.8)--(4.8,-0.8)--(4.8,-0.65); \node[lbl,below] at (3.3,-0.8) {layer 1: upload, rotate};
+\draw[thin] (8.6,-0.65)--(8.6,-0.8)--(11.5,-0.8)--(11.5,-0.65); \node[lbl,below] at (10.05,-0.8) {layer $L$};
+\node[lbl,above] at (5.6,0.55) {shaded: data encoding $S(x)$;\quad white: trainable rotations $W=R_z(\omega)R_y(\theta)R_z(\phi)$};
+\end{tikzpicture}
+\end{document}

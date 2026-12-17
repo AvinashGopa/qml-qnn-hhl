@@ -1,0 +1,12 @@
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm and 8mm]
+\node[box] (x) {data\\$\mathbf{x}$};
+\node[box,right=of x,fill=black!6] (s) {encoding\\$S(\mathbf{x})$};
+\node[box,right=of s,fill=black!6] (u) {ansatz\\$U(\boldsymbol\theta)$};
+\node[box,right=of u,fill=black!6] (m) {measure\\$f_{\boldsymbol\theta}(\mathbf{x})=\langle O\rangle$};
+\node[box,right=of m] (l) {cost\\$\mathcal{L}(\boldsymbol\theta)$};
+\node[box,below=of u,xshift=18mm] (o) {classical optimiser\\$\boldsymbol\theta\leftarrow\boldsymbol\theta-\eta\nabla\mathcal{L}$};
+\draw[arr] (x)--(s); \draw[arr] (s)--(u); \draw[arr] (u)--(m); \draw[arr] (m)--(l); \draw[arr] (l)|-(o); \draw[arr] (o.west)-|node[pos=0.75,left,font=\small]{new $\boldsymbol\theta$}(u.south);
+\end{tikzpicture}
+\end{document}
